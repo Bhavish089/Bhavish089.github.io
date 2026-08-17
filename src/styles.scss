@@ -1,0 +1,14 @@
+* {
+    -moz-user-select: none;
+    -webkit-user-select: none;
+    user-select: none;
+    box-sizing: border-box;
+    padding: 0;
+    margin: 0;
+    scroll-behavior: smooth;
+    font-family: consolas;
+}
+
+::-webkit-scrollbar {
+    width: 0;
+}

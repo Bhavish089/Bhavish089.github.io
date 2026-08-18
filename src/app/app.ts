@@ -1,6 +1,6 @@
 import { Component, signal, HostListener, AfterViewInit, ElementRef, HostBinding, OnInit } from '@angular/core';
 import { RouterOutlet } from '@angular/router';
-import { FormsModule } from '@angular/forms'; // <-- Required for the comment form
+import { FormsModule } from '@angular/forms'; 
 import { createClient, SupabaseClient } from '@supabase/supabase-js'; 
 
 const supabaseUrl = 'https://uurtlvwmojulxvtxgcxa.supabase.co';
@@ -13,7 +13,7 @@ const supabaseKey = 'sb_publishable_NMnsXPW3b39K5EQXtxGL4A_j7ihbrf-';
   styleUrl: './app.scss'
 })
 export class App implements AfterViewInit, OnInit {
-  protected readonly title = signal('Portfolio - Bhavish Agrawal');
+  protected readonly title = signal('Bhavish089.github.io');
   isScrolled = false;
 
   // --- Theme & Color Management ---
@@ -42,17 +42,14 @@ export class App implements AfterViewInit, OnInit {
   async ngOnInit() {
     const randomIndex = Math.floor(Math.random() * this.colors.length);
     this.currentColor = this.colors[randomIndex];
-
-    // Fetch comments the moment the page loads
     await this.fetchComments();
   }
 
-  // --- Supabase Logic ---
   async fetchComments() {
     const { data, error } = await this.supabase
       .from('comments')
       .select('*')
-      .order('created_at', { ascending: false }); // Show newest comments at the top
+      .order('created_at', { ascending: false }); 
 
     if (error) {
       console.error('Error fetching comments:', error);
@@ -62,12 +59,9 @@ export class App implements AfterViewInit, OnInit {
   }
 
   async submitComment() {
-    // Prevent empty submissions
     if (!this.newComment.name || !this.newComment.content) return;
-
     this.isSubmitting = true;
 
-    // Send data to Supabase
     const { error } = await this.supabase
       .from('comments')
       .insert([{ name: this.newComment.name, content: this.newComment.content }]);
@@ -76,7 +70,6 @@ export class App implements AfterViewInit, OnInit {
       console.error('Error submitting comment:', error);
       alert('Failed to submit comment. Please try again.');
     } else {
-      // Clear the form and refresh the feed
       this.newComment = { name: '', content: '' };
       await this.fetchComments();
     }

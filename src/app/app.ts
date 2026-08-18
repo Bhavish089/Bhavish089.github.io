@@ -13,7 +13,7 @@ const supabaseKey = 'sb_publishable_NMnsXPW3b39K5EQXtxGL4A_j7ihbrf-';
   styleUrl: './app.scss'
 })
 export class App implements AfterViewInit, OnInit {
-  protected readonly title = signal('Bhavish089.github.io');
+  protected readonly title = signal('Portfolio - Bhavish Agrawal');
   isScrolled = false;
 
   // --- Theme & Color Management ---

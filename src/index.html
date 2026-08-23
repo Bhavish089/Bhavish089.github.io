@@ -2,13 +2,108 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <title>Portfolio - Bhavish Agrawal</title>
+  <title>Bhavish Agrawal | Portfolio</title>
   <base href="/">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <link rel="icon" type="image/x-icon" href="favicon.ico">
+
+  <!-- 1. The Trap Styling (Hidden by default) -->
+  <style>
+    .lockdown-screen {
+      display: none; /* Completely invisible to normal users */
+      margin: 0;
+      padding: 0;
+      background-color: #050505;
+      color: #00FF00; 
+      font-family: "Courier New", Courier, monospace;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      overflow: hidden;
+    }
+    
+    .lockdown-content {
+      text-align: left;
+      border: 2px solid #00FF00;
+      padding: 40px;
+      background: rgba(0, 255, 0, 0.05);
+      box-shadow: 0 0 30px rgba(0, 255, 0, 0.2), inset 0 0 20px rgba(0, 255, 0, 0.1);
+      border-radius: 8px;
+      width: 80%;
+      max-width: 600px;
+    }
+
+    .lockdown-content h1 {
+      font-size: 2rem;
+      margin-bottom: 20px;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: #ff3333;
+      text-shadow: 0 0 10px #ff3333;
+      text-align: center;
+    }
+
+    .lockdown-content p {
+      font-size: 1.1rem;
+      opacity: 0.9;
+      margin-bottom: 10px;
+    }
+
+    /* CSS-Only Fake Terminal Sequence */
+    .terminal-line { opacity: 0; margin: 5px 0; font-size: 1rem; }
+    .line-1 { animation: showLine 0.1s forwards 1s; }
+    .line-2 { animation: showLine 0.1s forwards 2.5s; }
+    .line-3 { animation: showLine 0.1s forwards 4s; }
+    .line-4 { animation: showLine 0.1s forwards 6s; color: #ff3333; font-weight: bold; }
+    @keyframes showLine { to { opacity: 1; } }
+
+    /* Fake Progress Bar */
+    .progress-container {
+      width: 100%; height: 20px; border: 1px solid #00FF00; margin-top: 15px; opacity: 0;
+      animation: showLine 0.1s forwards 4.5s;
+    }
+    .progress-bar { height: 100%; background-color: #00FF00; width: 0%; animation: fillBar 1.5s linear forwards 4.5s; }
+    @keyframes fillBar { to { width: 100%; } }
+
+    /* Blinking Warning */
+    .blinker { animation: blink 1s infinite; }
+    @keyframes blink { 0%, 49% { opacity: 1; } 50%, 100% { opacity: 0; } }
+  </style>
+
+  <!-- 2. The Magic Switch: Only runs if JS is disabled! -->
+  <noscript>
+    <style>
+      /* Forces the trap UI to show, and forcefully hides your portfolio */
+      .lockdown-screen { display: flex !important; }
+      app-root { display: none !important; }
+      body { background-color: #050505; margin: 0; }
+    </style>
+  </noscript>
+
 </head>
 <body>
+  
+  <!-- 3. The Trap UI (Sits safely in the DOM, invisible unless triggered) -->
+  <div class="lockdown-screen">
+    <div class="lockdown-content">
+      <h1>[ UNAUTHORIZED ACCESS ]</h1>
+      <p>> JavaScript execution is disabled.</p>
+      <p>> Security protocols activated.</p>
+      
+      <div class="terminal-line line-1">> Analyzing connection...</div>
+      <div class="terminal-line line-2">> Bypassing proxy layers...</div>
+      <div class="terminal-line line-3">> Extracting IP Address...</div>
+      
+      <div class="progress-container">
+        <div class="progress-bar"></div>
+      </div>
+      
+      <div class="terminal-line line-4 blinker">> WARNING: IP LOGGED. LEAVE IMMEDIATELY.</div>
+    </div>
+  </div>
+
+  <!-- 4. Your Actual Angular App -->
   <app-root></app-root>
+
 </body>
 </html>
-

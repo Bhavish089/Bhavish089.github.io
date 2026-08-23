@@ -217,4 +217,54 @@ export class App implements AfterViewInit, OnInit, OnDestroy {
   ngOnDestroy() {
     cancelAnimationFrame(this.animationFrameId);
   }
+
+  // --- SECURITY LOCKDOWN ---
+
+  // 1. Disable Right-Click (Context Menu)
+  @HostListener('document:contextmenu', ['$event'])
+  onContextMenu(event: MouseEvent) {
+    event.preventDefault();
+  }
+
+  // 2. Disable Copy, Cut, and Paste actions
+  @HostListener('document:copy', ['$event'])
+  @HostListener('document:cut', ['$event'])
+  @HostListener('document:paste', ['$event'])
+  onClipboardAction(event: ClipboardEvent) {
+    event.preventDefault();
+  }
+
+  // 3. Disable DevTools Keyboard Shortcuts
+  @HostListener('document:keydown', ['$event'])
+  onKeyDown(event: KeyboardEvent) {
+    // Block F12
+    if (event.key === 'F12') {
+      event.preventDefault();
+    }
+    
+    // Block Ctrl+Shift+I / Cmd+Option+I (Inspect)
+    if ((event.ctrlKey || event.metaKey) && event.shiftKey && (event.key === 'I' || event.key === 'i')) {
+      event.preventDefault();
+    }
+    
+    // Block Ctrl+Shift+J / Cmd+Option+J (Console)
+    if ((event.ctrlKey || event.metaKey) && event.shiftKey && (event.key === 'J' || event.key === 'j')) {
+      event.preventDefault();
+    }
+    
+    // Block Ctrl+U / Cmd+Option+U (View Source)
+    if ((event.ctrlKey || event.metaKey) && (event.key === 'U' || event.key === 'u')) {
+      event.preventDefault();
+    }
+    
+    // Block Ctrl+S / Cmd+S (Save Page)
+    if ((event.ctrlKey || event.metaKey) && (event.key === 'S' || event.key === 's')) {
+      event.preventDefault();
+    }
+    
+    // Block Ctrl+C / Cmd+C (Copy - as a backup to the clipboard listener)
+    if ((event.ctrlKey || event.metaKey) && (event.key === 'C' || event.key === 'c')) {
+      event.preventDefault();
+    }
+  }
 }

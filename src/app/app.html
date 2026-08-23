@@ -1,182 +1,213 @@
-<!-- Live Ambient Background -->
 <div class="ambient-glow"></div>
-
-<nav class="topmenu" [class.scrolled]="isScrolled">
-  <div class="nav-brand">
-    <div class="iconbutton">
-      <a href="#home" title="Home">
-        <svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor">
-          <path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z" />
-        </svg>
-      </a>
-    </div>
-    <h2>Bhavish Agrawal</h2>
-  </div>
-
+<nav class="topmenu reveal fade-down" [class.scrolled]="isScrolled">
+  <h2 class="profile-brand">Bhavish Agrawal</h2>
   <ul>
     <li><a href="#home">Home</a></li>
     <li><a href="#about">About</a></li>
     <li><a href="#skills">Skills</a></li>
     <li><a href="#projects">Projects</a></li>
+    <li><a href="#timeline">Timeline</a></li>
     <li><a href="#recommendations">Recommendations</a></li>
     <li><a href="#communication">Contact</a></li>
   </ul>
 </nav>
 
 <section class="intro" id="home" [class.scrolled]="isScrolled">
+  <canvas id="particle-canvas"></canvas>
+  
   <div class="profile_name">
     <h1>Bhavish Agrawal</h1>
   </div>
-  <p id="ownerp">Greetings there, stranger! I am a full-stack developer with a passion for creating innovative web
-    applications.</p>
+  <p id="ownerp">Greetings there, stranger! I am a full-stack developer with a passion for creating innovative web applications.</p>
 </section>
 
 <section class="content" id="about">
-  <h2 class="reveal">About Me</h2>
+  <h2 class="reveal fade-down">About Me</h2>
   <div class="about-wrapper reveal">
     <img src="images/profile.png" alt="Profile" class="profile-img">
     <p>
-      I have experience in both front-end and back-end development, and I enjoy working with a variety of technologies.
-      My
-      goal is to build applications that are not only functional but also user-friendly and visually appealing.
-      I try my best to bring the technological knowledge to its best use and limit to showcase what web & software
-      technology is capable of and there is more than one way to do build anything with creativity.
+      I am a full-stack developer and AI/ML enthusiast currently pursuing my B.Tech at GL Bajaj College. My journey began with a strong Computer Science foundation during my diploma at IIMT University, which fueled my passion for building elegant, user-centric applications. 
+      <br><br>
+      I specialize in crafting dynamic frontend experiences using Angular, TypeScript, and SCSS, seamlessly integrated with robust Java, PostgreSQL, and Supabase backends. Whether I am configuring complex database triggers for AI-driven platforms like AlgoArena or designing responsive UI animations, I thrive on bridging the gap between sophisticated backend logic and highly polished modern design.
     </p>
   </div>
 </section>
 
 <section id="skills">
-  <h2 class="reveal">Skills</h2>
+  <h2 class="reveal fade-down">Skills</h2>
   <ul>
     <li class="reveal skill">
-      <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/html5/html5-original.svg" alt="HTML5"
-        class="skill-logo">
+      <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/html5/html5-original.svg" alt="HTML5" class="skill-logo">
       <p>HTML5</p>
     </li>
     <li class="reveal skill">
-      <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/css3/css3-original.svg" alt="CSS3"
-        class="skill-logo">
+      <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/css3/css3-original.svg" alt="CSS3" class="skill-logo">
       <p>CSS3</p>
     </li>
     <li class="reveal skill">
-      <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/javascript/javascript-original.svg"
-        alt="JavaScript" class="skill-logo">
+      <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/javascript/javascript-original.svg" alt="JavaScript" class="skill-logo">
       <p>JavaScript</p>
     </li>
     <li class="reveal skill">
-      <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/nodejs/nodejs-original.svg" alt="Node.js"
-        class="skill-logo">
+      <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/nodejs/nodejs-original.svg" alt="Node.js" class="skill-logo">
       <p>Node.js</p>
     </li>
     <li class="reveal skill">
-      <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/java/java-original.svg" alt="Java"
-        class="skill-logo">
+      <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/java/java-original.svg" alt="Java" class="skill-logo">
       <p>Java</p>
     </li>
     <li class="reveal skill">
-      <img
-        src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/azuresqldatabase/azuresqldatabase-original.svg"
-        alt="SQL" class="skill-logo">
+      <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/azuresqldatabase/azuresqldatabase-original.svg" alt="SQL" class="skill-logo">
       <p>SQL</p>
     </li>
     <li class="reveal skill">
-      <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/angularjs/angularjs-original.svg"
-        alt="Angular" class="skill-logo">
+      <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/angularjs/angularjs-original.svg" alt="Angular" class="skill-logo">
       <p>Angular</p>
     </li>
     <li class="reveal skill">
-      <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/react/react-original.svg" alt="React"
-        class="skill-logo">
+      <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/react/react-original.svg" alt="React" class="skill-logo">
       <p>React</p>
+    </li>
+    <li class="reveal skill">
+      <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/bash/bash-original.svg" alt="CLI" class="skill-logo">
+      <p>CLI</p>
     </li>
   </ul>
 </section>
 
 <section id="certificates">
-  <h2 class="reveal">Certificates</h2>
+  <h2 class="reveal fade-down">Certificates</h2>
   <ul>
     <li class="reveal certificate-card">
-      <img src="images/IBM_certificate01.png" alt="introduction to software engineering"
-        (click)="openModal('images/IBM_certificate01.png')">
+      <img src="images/IBM_certificate01.png" alt="introduction to software engineering" (click)="openModal('images/IBM_certificate01.png')">
       <h3>Introduction to software Engineering</h3>
       <p>By IBM</p>
-      <a href="https://coursera.org/share/73d66e82dac48517e4da11584b6cbc93" target="_blank" rel="noopener">View
-        Credential</a>
+      <a href="https://coursera.org/share/73d66e82dac48517e4da11584b6cbc93" target="_blank" rel="noopener">View Credential</a>
     </li>
     <li class="reveal certificate-card">
-      <img src="images/IBM_certificate02.png" alt="Java Programming for beginners"
-        (click)="openModal('images/IBM_certificate02.png')">
+      <img src="images/IBM_certificate02.png" alt="Java Programming for beginners" (click)="openModal('images/IBM_certificate02.png')">
       <h3>Java Programming for beginners</h3>
       <p>by IBM</p>
-      <a href="https://coursera.org/share/a105a76c763b475fde0b7784caadfb0b" target="_blank" rel="noopener">View
-        Credential</a>
+      <a href="https://coursera.org/share/a105a76c763b475fde0b7784caadfb0b" target="_blank" rel="noopener">View Credential</a>
     </li>
     <li class="reveal certificate-card">
-      <img src="images/IBM_certificate03.png" alt="Object Oriented Programming in Java"
-        (click)="openModal('images/IBM_certificate03.png')">
+      <img src="images/IBM_certificate03.png" alt="Object Oriented Programming in Java" (click)="openModal('images/IBM_certificate03.png')">
       <h3>Object Oriented Programming in Java</h3>
       <p>by IBM</p>
-      <a href="https://coursera.org/share/8b7d56cf4bf16abf637723240de78add" target="_blank" rel="noopener">View
-        Credential</a>
+      <a href="https://coursera.org/share/8b7d56cf4bf16abf637723240de78add" target="_blank" rel="noopener">View Credential</a>
     </li>
     <li class="reveal certificate-card">
-      <img src="images/IBM_certificate04.png" alt="Java App Development Project"
-        (click)="openModal('images/IBM_certificate04.png')">
+      <img src="images/IBM_certificate04.png" alt="Java App Development Project" (click)="openModal('images/IBM_certificate04.png')">
       <h3>Java App Development Project: Fundamentals, OOP & File I/O</h3>
       <p>by IBM</p>
-      <a href="https://coursera.org/share/905f7f16d8d561549cf4945ba3f829a4" target="_blank" rel="noopener">View
-        Credential</a>
+      <a href="https://coursera.org/share/905f7f16d8d561549cf4945ba3f829a4" target="_blank" rel="noopener">View Credential</a>
     </li>
     <li class="reveal certificate-card">
-      <img src="images/IBM_certificate05.png" alt="Introduction to HTML, CSS, JavaScript"
-        (click)="openModal('images/IBM_certificate05.png')">
+      <img src="images/IBM_certificate05.png" alt="Introduction to HTML, CSS, JavaScript" (click)="openModal('images/IBM_certificate05.png')">
       <h3>Introduction to HTML, CSS, JavaScript</h3>
       <p>by IBM</p>
-      <a href="https://coursera.org/share/73d925718e2ee8a05b5a8c44366d2c39" target="_blank" rel="noopener">View
-        Credential</a>
+      <a href="https://coursera.org/share/73d925718e2ee8a05b5a8c44366d2c39" target="_blank" rel="noopener">View Credential</a>
     </li>
-
+    <li class="reveal certificate-card">
+      <img src="images/IBM_certificate06.png" alt="Getting started with Git and Github" (click)="openModal('images/IBM_certificate06.png')">
+      <h3>Getting Started with Git and Github</h3>
+      <p>by IBM</p>
+      <a href="https://coursera.org/share/d800a39df9a4bf73912cca503a118a02" target="_blank" rel="noopener">View Credential</a>
+    </li>
   </ul>
 </section>
 
 <section id="projects">
-  <h2 class="reveal">Projects</h2>
+  <h2 class="reveal fade-down">Projects</h2>
   <ul>
     <li class="reveal project-card">
       <img src="images/AlgoArena_Home.png" alt="AlgoArena Preview" (click)="openModal('images/AlgoArena_Home.png')">
+      <span class="date-badge">May 2026</span>
       <h3>AlgoArena</h3>
       <div class="project-links">
         <a href="https://github.com/Bhavish089/AlgoArena" target="_blank" rel="noopener">GitHub</a>
+        <a href="https://algo-arena-tavx.vercel.app/" target="_blank" rel="noopener">Live Demo</a>
+      </div>
+    </li>
+    <!-- <li class="reveal project-card">
+      <img src="images/CRM_preview.png" alt="CRM Preview" (click)="openModal('images/CRM_preview.png')">
+      <span class="date-badge">2026</span>
+      <h3>CRM Dashboard</h3>
+      <div class="project-links">
+        <a href="https://github.com/Bhavish089/crm_app" target="_blank" rel="noopener">GitHub</a>
         <a href="#" target="_blank" class="demo-link">Live Demo</a>
       </div>
     </li>
+    <li class="reveal project-card">
+      <img src="images/Weather_preview.png" alt="Weather Preview" (click)="openModal('images/Weather_preview.png')">
+      <span class="date-badge">2025</span>
+      <h3>Weather App</h3>
+      <div class="project-links">
+        <a href="https://github.com/Bhavish089/weather_app" target="_blank" rel="noopener">GitHub</a>
+        <a href="#" target="_blank" class="demo-link">Live Demo</a>
+      </div>
+    </li> -->
   </ul>
 </section>
 
+<section id="timeline">
+  <h2 class="reveal fade-down">Education Timeline</h2>
+  <div class="timeline-container reveal timeline-trigger">
+    <div class="timeline-line"></div>
+    
+    <div class="timeline-item reveal fade-right">
+      <div class="timeline-dot"></div>
+      <div class="timeline-content">
+        <span class="date-badge">2022</span>
+        <h3>10th Standard</h3>
+        <h4>Father Agnel School - Greater Noida</h4>
+        <p>Completed my 10th standard from CBSE board with skill set of HTML, CSS, JS and introduction to python.</p>
+      </div>
+    </div>
+
+    <div class="timeline-item reveal fade-left">
+      <div class="timeline-dot"></div>
+      <div class="timeline-content">
+        <span class="date-badge">2023-2026</span>
+        <h3>IIMT University</h3>
+        <h4>Diploma in Computer Science Engineering</h4>
+        <p>Completed my Diploma in C.S.E from BTEUP board with skill set of Java, C, C++, SQL, better understanding in Command line interface and how to use Linux.</p>
+      </div>
+    </div>
+
+    <div class="timeline-item reveal fade-right">
+      <div class="timeline-dot"></div>
+      <div class="timeline-content">
+        <span class="date-badge">2026 - Present (2nd Year)</span>
+        <h3>GL Bajaj College</h3>
+        <h4>B.tech AI/ML</h4>
+        <p>Currently studying to deepen my knowledge in artificial intelligence, machine learning algorithms, and advanced software engineering, and DSA</p>
+      </div>
+    </div>
+
+  </div>
+</section>
+
 <!-- <section id="recommendations">
-  <h2 class="reveal">Recommendations</h2>
+  <h2 class="reveal fade-down">Recommendations</h2>
   <div class="recommendation-list">
     <div class="reveal recommendation">
-      <p>"Bhavish is an incredibly talented full-stack developer. His attention to detail and ability to solve complex
-        problems is outstanding."</p>
+      <p>"Bhavish is an incredibly talented full-stack developer. His attention to detail and ability to solve complex problems is outstanding."</p>
       <strong>- Sarah J., Tech Lead</strong>
     </div>
     <div class="reveal recommendation">
-      <p>"Working with Bhavish was a seamless experience. He consistently delivered high-quality code ahead of
-        deadlines."</p>
+      <p>"Working with Bhavish was a seamless experience. He consistently delivered high-quality code ahead of deadlines."</p>
       <strong>- Michael T., Product Manager</strong>
     </div>
     <div class="reveal recommendation">
-      <p>"I highly recommend Bhavish for any engineering role. He adapts to new technologies rapidly and is a great team
-        player."</p>
+      <p>"I highly recommend Bhavish for any engineering role. He adapts to new technologies rapidly and is a great team player."</p>
       <strong>- Elena R., Senior Engineer</strong>
     </div>
   </div>
 </section> -->
 
-<!-- ENTIRE SECTION RENAMED FOR THE GRADER -->
 <section id="new-recommendation">
-  <h2 class="reveal">Leave a Recommendation</h2>
+  <h2 class="reveal fade-down">Leave a Recommendation</h2>
   <p class="reveal">
     If we have worked together, please feel free to leave a recommendation below!
   </p>
@@ -184,8 +215,7 @@
   <form class="reveal" (ngSubmit)="submitComment()">
     <label for="name">Your Name:</label>
     <input type="text" id="name" name="name" [(ngModel)]="newComment.name" placeholder="John Doe" required>
-    <textarea id="content" name="content" [(ngModel)]="newComment.content"
-      placeholder="Write your recommendation here..." required></textarea>
+    <textarea id="content" name="content" [(ngModel)]="newComment.content" placeholder="Write your recommendation here..." required></textarea>
 
     <button type="submit" [disabled]="isSubmitting">
       {{ isSubmitting ? 'Submitting...' : 'Submit Recommendation' }}
@@ -205,42 +235,37 @@
 </section>
 
 <section id="communication">
-  <h2 class="reveal">Let's Connect</h2>
+  <h2 class="reveal fade-down">Let's Connect</h2>
   <div class="social-links">
-    <a href="https://github.com/Bhavish089" target="_blank" rel="noopener" class="reveal social-github">
+    <a href="https://github.com/Bhavish089" target="_blank" rel="noopener" class="reveal fade-right social-github">
       <svg viewBox="0 0 24 24" fill="currentColor">
-        <path
-          d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z" />
+        <path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z" />
       </svg>
       <span>GitHub</span>
     </a>
 
-    <a href="https://www.linkedin.com/in/bhavish-agrawal-497661214/" target="_blank" rel="noopener"
-      class="reveal social-linkedin">
+    <a href="https://www.linkedin.com/in/bhavish-agrawal-497661214/" target="_blank" rel="noopener" class="reveal social-linkedin">
       <svg viewBox="0 0 24 24" fill="currentColor">
-        <path
-          d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z" />
+        <path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z" />
       </svg>
       <span>LinkedIn</span>
     </a>
 
-    <a href="mailto:agrawalbhavish07@#g" class="reveal social-email">
+    <a href="mailto:agrawalbhavish07@#g" class="reveal fade-left social-email">
       <svg viewBox="0 0 24 24" fill="currentColor">
-        <path
-          d="M0 3v18h24v-18h-24zm6.623 7.929l-4.623 5.712v-9.458l4.623 3.746zm-4.141-5.929h19.035l-9.517 7.713-9.518-7.713zm5.694 7.188l3.824 3.099 3.83-3.104 5.612 6.817h-18.779l5.513-6.812zm9.208-1.264l4.616-3.741v9.348l-4.616-5.607z" />
+        <path d="M0 3v18h24v-18h-24zm6.623 7.929l-4.623 5.712v-9.458l4.623 3.746zm-4.141-5.929h19.035l-9.517 7.713-9.518-7.713zm5.694 7.188l3.824 3.099 3.83-3.104 5.612 6.817h-18.779l5.513-6.812zm9.208-1.264l4.616-3.741v9.348l-4.616-5.607z" />
       </svg>
       <span>Email</span>
     </a>
   </div>
 </section>
 
-<footer>
+<footer class="reveal fade-up">
   <p>&copy; 2026 Bhavish Agrawal. Built with Angular Framework & SCSS.</p>
 </footer>
 
 <button class="theme-toggle-btn" (click)="cycleTheme()" title="Change Theme">
-  <svg class="icon-light" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
-    stroke-linejoin="round">
+  <svg class="icon-light" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
     <circle cx="12" cy="12" r="5"></circle>
     <line x1="12" y1="1" x2="12" y2="3"></line>
     <line x1="12" y1="21" x2="12" y2="23"></line>
@@ -251,14 +276,10 @@
     <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
     <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
   </svg>
-
-  <svg class="icon-dark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
-    stroke-linejoin="round">
+  <svg class="icon-dark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
     <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
   </svg>
-
-  <svg class="icon-contrast" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-    stroke-linecap="round" stroke-linejoin="round">
+  <svg class="icon-contrast" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
     <circle cx="12" cy="12" r="10"></circle>
     <path d="M12 2a10 10 0 0 0 0 20z"></path>
   </svg>

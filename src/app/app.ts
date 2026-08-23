@@ -1,4 +1,4 @@
-import { Component, signal, HostListener, AfterViewInit, ElementRef, HostBinding, OnInit } from '@angular/core';
+import { Component, signal, HostListener, AfterViewInit, ElementRef, HostBinding, OnInit, OnDestroy } from '@angular/core';
 import { RouterOutlet } from '@angular/router';
 import { FormsModule } from '@angular/forms'; 
 import { createClient, SupabaseClient } from '@supabase/supabase-js'; 
@@ -12,24 +12,29 @@ const supabaseKey = 'sb_publishable_NMnsXPW3b39K5EQXtxGL4A_j7ihbrf-';
   templateUrl: './app.html',
   styleUrl: './app.scss'
 })
-export class App implements AfterViewInit, OnInit {
+export class App implements AfterViewInit, OnInit, OnDestroy {
   protected readonly title = signal('Bhavish089.github.io');
   isScrolled = false;
 
   // --- Theme & Color Management ---
   themes = ['light', 'dark', 'high-contrast'];
   currentThemeIndex = 0;
-  colors = ['blue', 'green', 'purple', 'coral'];
+  colors = [
+    'blue', 'green' , 'coral', 'teal', 'orange', 
+    'cyan', 'amber', 'lime', 'indigo', 'rose', 'fuchsia', 'emerald', 
+    'sky', 'violet', 'ruby', 'crimson', 'mint', 'gold', 'aqua'
+  ];  
   currentColor = 'blue';
 
-  // --- Modal State ---
+  // --- Modal & Form State ---
   selectedImage: string | null = null;
-
-  // --- Supabase State ---
   private supabase: SupabaseClient;
   comments: any[] = [];
   newComment = { name: '', content: '' };
   isSubmitting = false;
+
+  // --- Particle Animation State ---
+  private animationFrameId: number = 0;
 
   @HostBinding('class') get themeClasses() {
     return `${this.themes[this.currentThemeIndex]} ${this.currentColor}`;
@@ -45,6 +50,7 @@ export class App implements AfterViewInit, OnInit {
     await this.fetchComments();
   }
 
+  // --- Supabase Logic ---
   async fetchComments() {
     const { data, error } = await this.supabase
       .from('comments')
@@ -96,19 +102,119 @@ export class App implements AfterViewInit, OnInit {
     this.isScrolled = window.scrollY > 50;
   }
 
+  // --- Initialization & Animations ---
   ngAfterViewInit() {
+    // 1. Scroll Reveal Observer
     const observer = new IntersectionObserver((entries) => {
       entries.forEach(entry => {
         if (entry.isIntersecting) {
           entry.target.classList.add('active');
-          observer.unobserve(entry.target);
+          // Optional: Keep elements visible after scrolling past them
+          observer.unobserve(entry.target); 
         }
       });
     }, { 
-      threshold: 0.1
+      threshold: 0.1 
     });
     
     const hiddenElements = this.el.nativeElement.querySelectorAll('.reveal');
     hiddenElements.forEach((el: HTMLElement) => observer.observe(el));
+
+    // 2. Start Particle Node Network
+    this.initParticleNetwork();
+  }
+
+  initParticleNetwork() {
+    const canvas = document.getElementById('particle-canvas') as HTMLCanvasElement;
+    if (!canvas) return;
+    const ctx = canvas.getContext('2d');
+    if (!ctx) return;
+
+    let particlesArray: any[] = [];
+    
+    const resizeCanvas = () => {
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+      initParticles();
+    };
+
+    window.addEventListener('resize', resizeCanvas);
+
+    class Particle {
+      x: number; y: number; directionX: number; directionY: number; size: number;
+      constructor(x: number, y: number, directionX: number, directionY: number, size: number) {
+        this.x = x; this.y = y; this.directionX = directionX; this.directionY = directionY; this.size = size;
+      }
+      draw(dotColor: string) {
+        if(!ctx) return;
+        ctx.beginPath();
+        ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+        ctx.fillStyle = dotColor;
+        ctx.fill();
+      }
+      update(dotColor: string) {
+        if (this.x > canvas.width || this.x < 0) this.directionX = -this.directionX;
+        if (this.y > canvas.height || this.y < 0) this.directionY = -this.directionY;
+        this.x += this.directionX;
+        this.y += this.directionY;
+        this.draw(dotColor);
+      }
+    }
+
+    const initParticles = () => {
+      particlesArray = [];
+      const numberOfParticles = (canvas.width * canvas.height) / 12000; 
+      for (let i = 0; i < numberOfParticles; i++) {
+        const size = (Math.random() * 3) + 1;
+        const x = (Math.random() * ((window.innerWidth - size * 2) - (size * 2)) + size * 2);
+        const y = (Math.random() * ((window.innerHeight - size * 2) - (size * 2)) + size * 2);
+        const directionX = (Math.random() * 2) - 1;
+        const directionY = (Math.random() * 2) - 1;
+        particlesArray.push(new Particle(x, y, directionX, directionY, size));
+      }
+    }
+
+    const connectNodes = (rgbColor: string) => {
+      let opacityValue = 1;
+      for (let a = 0; a < particlesArray.length; a++) {
+        for (let b = a; b < particlesArray.length; b++) {
+          const distance = ((particlesArray[a].x - particlesArray[b].x) * (particlesArray[a].x - particlesArray[b].x))
+            + ((particlesArray[a].y - particlesArray[b].y) * (particlesArray[a].y - particlesArray[b].y));
+          
+          if (distance < (canvas.width / 7) * (canvas.height / 7)) {
+            opacityValue = 1 - (distance / 20000);
+            if(!ctx) return;
+            ctx.strokeStyle = `rgba(${rgbColor}, ${opacityValue})`;
+            ctx.lineWidth = 1;
+            ctx.beginPath();
+            ctx.moveTo(particlesArray[a].x, particlesArray[a].y);
+            ctx.lineTo(particlesArray[b].x, particlesArray[b].y);
+            ctx.stroke();
+          }
+        }
+      }
+    }
+
+    const animate = () => {
+      this.animationFrameId = requestAnimationFrame(animate);
+      ctx.clearRect(0, 0, window.innerWidth, window.innerHeight);
+      
+      // THE FIX: Target this element for colors, and only check once per frame to prevent lag!
+      const elStyle = getComputedStyle(this.el.nativeElement);
+      const dotColor = elStyle.getPropertyValue('--b').trim() || '#888';
+      const rgbColor = elStyle.getPropertyValue('--e-rgb').trim() || '150, 150, 150';
+
+      for (let i = 0; i < particlesArray.length; i++) {
+        particlesArray[i].update(dotColor);
+      }
+      connectNodes(rgbColor);
+    }
+
+    resizeCanvas();
+    animate();
+  }
+
+  ngOnDestroy() {
+    cancelAnimationFrame(this.animationFrameId);
   }
 }

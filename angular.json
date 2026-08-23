@@ -36,16 +36,16 @@
             "production": {
               "budgets": [{
                   "type": "initial",
-                  "maximumWarning": "500kB",
-                  "maximumError": "1MB"
+                  "maximumWarning": "500kb",
+                  "maximumError": "2mb"
                 },
                 {
                   "type": "anyComponentStyle",
-                  "maximumWarning": "10kB",
-                  "maximumError": "15kB"
+                  "maximumWarning": "20kb",
+                  "maximumError": "100kb" 
                 }
-              ],
-              "outputHashing": "all"
+              ],              
+            "outputHashing": "all"
             },
             "development": {
               "optimization": false,

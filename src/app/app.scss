@@ -13,12 +13,10 @@
     user-select: none; 
 }
 
-/* --- 1. BASE BACKGROUND THEMES --- */
 :host(.light) { --a: #ffffff; --b: #111111; --c: #000000; --d: #00000000; --f: #00000071; }
 :host(.dark) { --a: #121212; --b: #f0f0f0; --c: #ffffff; --f: rgba(0, 0, 0, 0.9); }
 :host(.high-contrast) { --a: #000000; --b: #ffffff; --c: #ffffff; --f: rgba(255, 255, 255, 0.4); }
 
-/* --- 2. DYNAMIC CHAMELEON ACCENTS (Generated via SASS Map) --- */
 $chameleon-palette: (
   'blue': (#0A59F7, #33C5FF, #00FFFF, 10, 89, 247),
   'green': (#008C4A, #00E676, #00FF00, 0, 140, 74),
